@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Hồ sơ Ký ức: mỗi liệt sĩ một trang, mỗi câu đều dẫn về nguồn. Bản nháp do AI soạn, chưa duyệt.">
+  <title>Hồ sơ Ký ức</title>
+  <link rel="preload" href="song-que.webp" as="image">
+  <link rel="preload" href="fonts/literata-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try { document.documentElement.dataset.theme = { "trang": 1, "o-liu": 1 }[localStorage.getItem("mau")] ? localStorage.getItem("mau") : "trang"; } catch { document.documentElement.dataset.theme = "trang"; }</script>
+</head>
+<body>
+  <a class="skip" href="#noi-dung">Bỏ qua tới nội dung chính</a>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M28 35C18 25 18 13 28 3C38 13 38 25 28 35Z"/>
+        <path d="M28 35C16 32 10 23 9 11C14 12 18 15 21 19M28 35C40 32 46 23 47 11C42 12 38 15 35 19"/>
+        <path d="M28 35Q10 39 2 22Q10 22 15 26M28 35Q46 39 54 22Q46 22 41 26M12 40H44"/>
+      </svg>Hồ sơ Ký ức</a>
+    <div class="picker"><label for="chon"><span data-icon="folder"></span><span>Chọn hồ sơ</span><span data-icon="down"></span></label><select id="chon" aria-label="Chọn hồ sơ" title="Chọn hồ sơ"></select></div>
+    <div class="picker mau"><label for="mau"><span data-icon="palette"></span><span>Màu</span><span data-icon="down"></span></label><select id="mau" aria-label="Màu" title="Màu"></select></div>
+    <button class="btn main" id="mo-gop"><span data-icon="pen"></span>Góp dấu vết</button>
+  </div></header>
+  <main id="noi-dung" tabindex="-1"></main>
+  <div id="loa" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+  <dialog id="gop" aria-labelledby="gop-ten">
+    <form id="gop-form" novalidate>
+      <div>
+        <button type="button" class="close" aria-label="Đóng" data-icon="close"></button>
+        <h2 id="gop-ten">Góp dấu vết</h2>
+        <p class="hint" id="gop-cho"></p>
+      </div>
+      <p class="official demo" id="gop-tinh" hidden><strong>Bản trình diễn.</strong> Bạn có thể nạp thử một tấm ảnh hay giấy tờ để xem các bước diễn ra thế nào. Tệp và nội dung bạn nhập không rời khỏi máy này và chưa được gửi cho ai. Nếu bạn thật sự biết điều gì về người trong hồ sơ, xin báo Công an xã, phường nơi bạn ở, hoặc gọi Ban Chỉ đạo 515, số <a href="tel:18008022">1800 8022</a>.</p>
+      <p class="official"><strong>Về ADN và nơi an táng:</strong> xin đừng gửi ở đây. Hãy gọi Ban Chỉ đạo 515, số <a href="tel:18008022">1800 8022</a>.</p>
+      <fieldset><legend>Bạn đang có gì?</legend><div id="gop-loai"></div></fieldset>
+      <label>Bạn biết điều gì, và vì sao bạn biết?
+        <textarea name="noi_dung" required maxlength="6000"></textarea></label>
+      <label>Tệp kèm theo <span class="hint">(ảnh, PDF hoặc ghi âm, tối đa 15 MB; hãy giữ lại bản gốc)</span>
+        <input type="file" name="tep" accept="image/jpeg,image/png,image/webp,application/pdf,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav"></label>
+      <label>Bạn là ai với người này? <span class="hint">(cháu, đồng đội, người cùng làng...)</span>
+        <input name="quan_he" maxlength="200"></label>
+      <label>Cách liên hệ với bạn <span class="hint">(điện thoại hoặc email, chỉ người phụ trách xem)</span>
+        <input name="lien_he" required maxlength="200" autocomplete="off"></label>
+      <div>
+        <label class="tick"><input type="checkbox" name="dong_y_luu" required><span>Tôi đồng ý cho người phụ trách lưu và đọc tư liệu này. <b>Bắt buộc.</b></span></label>
+        <label class="tick"><input type="checkbox" name="dong_y_ai"><span>Cho phép dùng AI để chép chữ và đối chiếu.</span></label>
+        <label class="tick"><input type="checkbox" name="dong_y_cong_bo"><span>Có thể công bố sau khi hỏi lại tôi.</span></label>
+      </div>
+      <div class="result" id="gop-ket" role="status" hidden></div>
+      <div class="actions"><button class="btn main" type="submit">Gửi cho người phụ trách</button><button class="btn" type="button" id="gop-dong">Đóng</button></div>
+    </form>
+  </dialog>
+  <script src="data.js"></script>
+  <script src="mo-phong.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
